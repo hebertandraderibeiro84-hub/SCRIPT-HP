@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCRIPT HP</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(180deg, #0b2b1c, #04140c);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #e7d28c;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 420px;
+        background: #071d14;
+        border: 2px solid #bfa24a;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 0 25px rgba(0,0,0,.6);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 18px;
+        letter-spacing: 2px;
+    }
+
+    .box {
+        border: 1.5px solid #bfa24a;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 18px;
+        background: rgba(0,0,0,0.25);
+    }
+
+    .box ol {
+        padding-left: 20px;
+        margin: 0;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .script-box {
+        font-family: monospace;
+        font-size: 13px;
+        word-break: break-all;
+        color: #bfffd8;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 30px;
+        background: #c9a94a;
+        color: #2a1d00;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    button:hover {
+        transform: scale(1.04);
+        background: #e0bf5a;
+    }
+
+    .copied {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 13px;
+        color: #7dffb2;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>SCRIPT HP</h1>
+
+    <!-- INSTRUÇÕES -->
+    <div class="box">
+        <ol>
+            <li>Copie o script</li>
+            <li>Execute no Delta</li>
+            <li>Coloque o link do seu servidor (quando executar o script)</li>
+            <li>Clique em confirmar</li>
+            <li>Espere o carregamento. Para o script funcionar corretamente você precisa ficar sozinho no servidor e ter um brainrot no mínimo de 15m/s (quanto mais brainrot melhor)</li>
+        </ol>
+    </div>
+
+    <!-- SCRIPT -->
+    <div class="box script-box" id="script">
+loadstring(game:HttpGet("https://pastefy.app/FfDAZ5aU/raw"))()
+    </div>
+
+    <button onclick="copiar()">Copiar Script</button>
+    <div class="copied" id="msg">✔ Script copiado!</div>
+</div>
+
+<script>
+function copiar() {
+    const texto = document.getElementById("script").innerText;
+    navigator.clipboard.writeText(texto);
+
+    const msg = document.getElementById("msg");
+    msg.style.display = "block";
+
+    setTimeout(() => {
+        msg.style.display = "none";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
